@@ -1,0 +1,98 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fire Alarm Audit" Width="1100" Height="720" Background="#1f1f1f"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="Fire Alarm Audit" Foreground="White" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Name="RulebookInfo" Foreground="#d0d0d0" FontSize="12" TextWrapping="Wrap"/>
+            <TextBlock Name="RulebookPath" Foreground="#9ad5ff" FontSize="11" TextWrapping="Wrap"/>
+            <TextBlock Name="RulebookStatus" Foreground="#ffb3b3" FontSize="11" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#2b2b2b" Padding="10" CornerRadius="6" Margin="0,0,0,10">
+            <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <Button Name="ChooseTypeBtn" Content="Choose Fire Alarm Family" Width="220" Margin="0,0,8,0"/>
+                    <TextBlock Name="SelectedInfo" Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <CheckBox Name="AllCategoryCheck" Content="Audit all Fire Alarm Devices (category)" Foreground="#f0f0f0" Margin="0,0,16,0"/>
+                    <TextBlock Text="Scope:" Foreground="#f0f0f0" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <ComboBox Name="ScopeCombo" Width="150">
+                        <ComboBoxItem Content="Active View" IsSelected="True"/>
+                        <ComboBoxItem Content="Whole Model"/>
+                    </ComboBox>
+                    <Button Name="RunBtn" Content="Run Audit" Width="100" Margin="12,0,0,0" IsEnabled="False" Background="#4caf50" Foreground="White"/>
+                    <TextBlock Name="StatusText" Foreground="#e6e6e6" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="380"/>
+            </Grid.ColumnDefinitions>
+
+            <TabControl Grid.Column="0">
+                <TabItem Header="Rooms">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,6">
+                            <CheckBox Name="ShowIssuesCheck" Content="Show only issues" IsChecked="True" Foreground="#000000" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <DataGrid Name="RoomsGrid" Grid.Row="1" AutoGenerateColumns="False" HeadersVisibility="Column"
+                                  Background="#1f1f1f" Foreground="#e6e6e6" RowBackground="#1f1f1f" AlternatingRowBackground="#252525"
+                                  CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Extended" SelectionUnit="FullRow"
+                                  IsReadOnly="True"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="160"/>
+                                <DataGridTextColumn Header="Number" Binding="{Binding Number}" Width="70"/>
+                                <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="100"/>
+                                <DataGridTextColumn Header="Height (m)" Binding="{Binding Height}" Width="80"/>
+                                <DataGridTextColumn Header="Area (m2)" Binding="{Binding Area}" Width="90"/>
+                                <DataGridTextColumn Header="Amax (m2)" Binding="{Binding Amax}" Width="80"/>
+                                <DataGridTextColumn Header="Dh (m)" Binding="{Binding Dh}" Width="70"/>
+                                <DataGridTextColumn Header="Expected" Binding="{Binding Expected}" Width="70"/>
+                                <DataGridTextColumn Header="Actual" Binding="{Binding Actual}" Width="70"/>
+                                <DataGridTextColumn Header="Detectors" Binding="{Binding Detectors}" Width="80"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+                                <DataGridTextColumn Header="Issues" Binding="{Binding Issues}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Name="RoomHint" Grid.Row="2" Foreground="#d0d0d0" Margin="0,6,0,0" Text="Double-click a row to select and zoom room detectors."/>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Column="1" Margin="10,0,0,0" Background="#222222" Padding="8" CornerRadius="6">
+                <StackPanel>
+                    <TextBlock Text="Preview" Foreground="#ffffff" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <Canvas Name="PreviewCanvas" Height="360" MinHeight="240" MinWidth="320" Background="#111111"/>
+                    <TextBlock Name="PreviewMessage" Foreground="#d0d0d0" Margin="0,6,0,0" Text="Select a room to preview." TextWrapping="Wrap"/>
+                    <TextBlock Name="PreviewDebug" Foreground="#a0a0a0" Margin="0,2,0,0" FontSize="11" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button Name="SelectBtn" Content="Select in Model" Width="120" Margin="0,0,6,0"/>
+            <Button Name="ZoomBtn" Content="Zoom to" Width="90" Margin="0,0,6,0"/>
+            <Button Name="ExportBtn" Content="Export CSV" Width="100" Margin="0,0,6,0"/>
+            <Button Name="CopyBtn" Content="Copy Summary" Width="120"/>
+        </StackPanel>
+    </Grid>
+</Window>

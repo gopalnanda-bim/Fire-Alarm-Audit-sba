@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "rulebook_id": "FIRE-ALARM-TEMPLATE-01",
+    "version": "1.1",
+    "title": "Fire Alarm Device Rulebook Template",
+    "scope": "Unified room-based detector audit template. Update values to your project standard.",
+    "units": { "area": "m2", "length": "m", "height": "m" }
+  },
+  "tables": {
+    "height_to_amax": [
+      { "min_h_exclusive": null, "max_h_inclusive": 6.0, "amax_m2": 60, "rule_id": "COV-01" }
+    ],
+    "amax_to_dh": {
+      "60": 5.7
+    }
+  },
+  "logic": {
+    "coverage": {
+      "block_if_height_gt_m": 6.0,
+      "block_rule_id": "COV-06",
+      "quantity_formula": "ceil(area_m2 / amax_m2)"
+    },
+    "distance_warnings": {
+      "min_wall_distance_m": 0.5,
+      "min_object_distance_m": 0.5,
+      "max_wall_distance_room_m": 5.7
+    }
+  }
+}
